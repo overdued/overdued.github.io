@@ -14,9 +14,11 @@ toggle.addEventListener('click', () => {
 const links = [...document.querySelectorAll('nav a')];
 function highlight() {
   const atEnd = window.scrollY + window.innerHeight >= document.body.scrollHeight - 3;
-  const current = atEnd ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 145).pop();
+  const target = links.find(a => a.hash === location.hash);
+  const current = atEnd ? (target && document.querySelector(target.hash).getBoundingClientRect().top >= 70 ? target : links.at(-1)) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 145).pop();
   links.forEach(a => a === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
 }
 window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('resize',highlight);
+window.addEventListener('hashchange',highlight);
 highlight();
